@@ -146,5 +146,3 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const host = process.env.HOST ?? "127.0.0.1";
   createImportValidatorServer().listen(port, host, () => console.log(`eco-gaming-import-validator listening on http://${host}:${port}`));
 }
-
-\n
