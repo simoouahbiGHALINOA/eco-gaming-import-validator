@@ -41,3 +41,19 @@ model ProtectedUserSession {
   @@index([expiresAt])
   @@map("protected_user_sessions")
 }
+
+model EcosysGamingImportValidatorImportJob {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  ecosystemProjectId String
+  importKey           String
+  sourceFormat        String
+  status              String
+  acceptedRows        Int
+  rejectedRows        Int
+  startedAt           DateTime
+  finishedAt          DateTime?
+  createdAt          DateTime @default(now())
+
+  @@index([ecosystemProjectId, status, startedAt])
+  @@map("eco_gaming_import_validator_importjobs")
+}
